@@ -1,3 +1,10 @@
+Team members:
+Ziad waleed 10000595
+Yassin fady 16005869
+Yassin amr 13001278
+Sherif ahmed 13007249
+Youssef mahmoud 1300532
+Ahmed mahmoud hazem 13007555
 GIU Nexus — AI-Powered Career & Talent Platform
  Project Overview
 
