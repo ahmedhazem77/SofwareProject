@@ -38,7 +38,7 @@ function buildJobsQuery(queryParams) {
   return query;
 }
 
-exports.createJob = async (req, res, next) => {
+exports.createJob = async (req, res) => {
   try {
     if (req.user.role !== "recruiter") {
       return res.status(403).json({
@@ -78,13 +78,13 @@ exports.createJob = async (req, res, next) => {
       createdBy: req.user._id
     });
 
-    return res.status(201).json({ success: true, job });
+    res.status(201).json({ success: true, job });
   } catch (err) {
-    return next(err);
+    res.status(500).json({ success: false, message: err.message });
   }
 };
 
-exports.updateJob = async (req, res, next) => {
+exports.updateJob = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.id);
 
@@ -109,13 +109,13 @@ exports.updateJob = async (req, res, next) => {
     Object.assign(job, updates);
     await job.save();
 
-    return res.status(200).json({ success: true, job });
+    res.status(200).json({ success: true, job });
   } catch (err) {
-    return next(err);
+    res.status(500).json({ success: false, message: err.message });
   }
 };
 
-exports.deleteJob = async (req, res, next) => {
+exports.deleteJob = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.id);
 
@@ -132,9 +132,9 @@ exports.deleteJob = async (req, res, next) => {
 
     await job.deleteOne();
 
-    return res.status(200).json({ success: true, message: "Job deleted" });
+    res.status(200).json({ success: true, message: "Job deleted" });
   } catch (err) {
-    return next(err);
+    res.status(500).json({ success: false, message: err.message });
   }
 };
 
