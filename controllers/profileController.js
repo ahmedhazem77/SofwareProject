@@ -18,9 +18,11 @@ exports.extractSkillsFromProfile = async (req, res) => {
       skills
     });
   } catch (err) {
+    console.error("Extract skills controller error:", err);
+
     return res.status(500).json({
       success: false,
-      message: err.message
+      message: err.message || "Failed to extract skills"
     });
   }
 };
