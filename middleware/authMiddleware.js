@@ -1,11 +1,12 @@
 const jwt = require("jsonwebtoken");
-const User = require("../models/User");
+const User = require("../models/user");
 
-exports.protect = async (req, res, next) => {
+const protect = async (req, res, next) => {
   try {
+
     let token;
 
-    // 1. Get token from header
+    // Get token from header
     if (
       req.headers.authorization &&
       req.headers.authorization.startsWith("Bearer")
@@ -13,33 +14,61 @@ exports.protect = async (req, res, next) => {
       token = req.headers.authorization.split(" ")[1];
     }
 
-    // 2. If no token
+    // No token
     if (!token) {
       return res.status(401).json({
+        success: false,
         message: "Not authorized, no token"
       });
     }
 
-    // 3. Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    // Verify token
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET
+    );
 
-    // 4. Get user from DB
-    const user = await User.findById(decoded.id).select("-password");
+    // Get user from DB
+    const user = await User.findById(decoded.id)
+      .select("-password");
 
     if (!user) {
       return res.status(401).json({
+        success: false,
         message: "User not found"
       });
     }
 
-    // 5. Attach user to request
+    // Attach user to request
     req.user = user;
 
     next();
 
   } catch (error) {
+
     return res.status(401).json({
+      success: false,
       message: "Not authorized, token failed"
     });
+
   }
+};
+
+const authorize = (...roles) => {
+  return (req, res, next) => {
+
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: "Not authorized"
+      });
+    }
+
+    next();
+  };
+};
+
+module.exports = {
+  protect,
+  authorize
 };
