@@ -43,18 +43,3 @@ exports.protect = async (req, res, next) => {
     });
   }
 };
-
-exports.authorize = (...roles) => (req, res, next) => {
-  const allowedRoles = roles.map((role) => String(role).trim().toLowerCase());
-  const currentRole = String(req.user?.role || "").trim().toLowerCase();
-
-  if (!req.user || !allowedRoles.includes(currentRole)) {
-    return res.status(403).json({
-      message: "Not authorized to access this route",
-      role: req.user?.role || null,
-      allowedRoles: roles
-    });
-  }
-
-  next();
-};

@@ -13,3 +13,10 @@ router.patch("/", protect, updateProfile);
 router.patch("/change-password", protect, changePassword);
 
 module.exports = router;
+const router = express.Router();
+
+const { extractSkillsFromProfile } = require("../controllers/profileController");
+
+router.post("/extract-skills", extractSkillsFromProfile);
+
+module.exports = router;
