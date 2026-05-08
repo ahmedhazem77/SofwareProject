@@ -228,7 +228,9 @@ exports.toggleSaveJob = async (req, res, next) => {
       });
     }
 
-    const hasSaved = userDoc.savedJobs.some(
+    const savedJobs = userDoc.savedJobs || [];
+
+const hasSaved = savedJobs.some(
       (savedJobId) => String(savedJobId) === String(job._id)
     );
 
@@ -277,7 +279,7 @@ exports.getSavedJobs = async (req, res, next) => {
     }
 
     return res.status(200).json({
-      success: true,
+      success: true, 
       jobs: user.savedJobs
     });
   } catch (err) {
