@@ -12,6 +12,14 @@ const {
   getMyJobs
 } = require("../controllers/jobController");
 const { protect, authorize } = require("../middleware/authMiddleware");
+const { protect } = require("../middleware/authMiddleware");
+const { getRecommendedJobs } = require("../controllers/recommendationController");
+
+router.get("/recommended", protect, getRecommendedJobs);
+
+module.exports = router;
+const { createJob, updateJob, deleteJob } = require("../controllers/jobController");
+const { protect } = require("../middleware/authMiddleware");
 
 // Member 4 - Jobs Browsing
 router.get("/", getJobs);
