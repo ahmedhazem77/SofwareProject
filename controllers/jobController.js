@@ -1,3 +1,8 @@
+<<<<<<< yassin
+const JobPost = require("../models/jobPost");
+const { classifyJob } = require("../services/hfService");
+
+=======
 const mongoose = require("mongoose");
 const JobPost = require("../models/jobPost");
 const User = require("../models/user");
@@ -38,6 +43,7 @@ function buildJobsQuery(queryParams) {
   return query;
 }
 
+>>>>>>> main
 exports.createJob = async (req, res) => {
   try {
     if (req.user.role !== "recruiter") {
@@ -137,6 +143,8 @@ exports.deleteJob = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
+<<<<<<< yassin
+=======
 
 exports.getJobs = async (req, res, next) => {
   try {
@@ -299,3 +307,4 @@ exports.getMyJobs = async (req, res, next) => {
     return next(err);
   }
 };
+>>>>>>> main
