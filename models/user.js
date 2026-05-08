@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
+
   name: {
     type: String,
     required: true
@@ -30,6 +31,13 @@ const userSchema = new mongoose.Schema({
     default: []
   },
 
+  savedJobs: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "JobPost"
+    }
+  ],
+
   role: {
     type: String,
     enum: ["jobSeeker", "recruiter", "admin"],
@@ -46,6 +54,7 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   }
+
 });
 
 module.exports = mongoose.model("User", userSchema);
