@@ -1,21 +1,89 @@
-const { HfInference } = require("@huggingface/inference");
+const { HfInference } =
+  require("@huggingface/inference");
 
-const hf = new HfInference(process.env.HF_TOKEN);
+const hf = new HfInference(
+  process.env.HF_TOKEN
+);
 
-const CANDIDATE_LABELS = ["Frontend", "Backend", "AI/ML", "DevOps", "Data Engineering", "Other"];
+/*
+|--------------------------------------------------------------------------
+| Job Classification Labels
+|--------------------------------------------------------------------------
+*/
 
-const classifyJob = async (description) => {
+const CANDIDATE_LABELS = [
+
+  "Frontend Development",
+
+  "Backend Development",
+
+  "Artificial Intelligence",
+
+  "DevOps",
+
+  "Data Engineering",
+
+  "Mobile Development",
+
+  "Cybersecurity",
+
+  "UI/UX Design"
+
+];
+
+/*
+|--------------------------------------------------------------------------
+| Classify Job
+|--------------------------------------------------------------------------
+*/
+
+const classifyJob = async (
+  description
+) => {
+
   try {
-    const result = await hf.zeroShotClassification({
-      model: "facebook/bart-large-mnli",
-      inputs: [description],
-      parameters: { candidate_labels: CANDIDATE_LABELS }
-    });
-    return result[0].labels[0];
+
+    const result =
+      await hf.zeroShotClassification({
+
+        model:
+          "facebook/bart-large-mnli",
+
+        inputs: description,
+
+        parameters: {
+
+          candidate_labels:
+            CANDIDATE_LABELS
+
+        }
+
+      });
+
+    console.log(
+      "HF Classification Result:",
+      result
+    );
+
+    return (
+      result[0]?.label ||
+      "Other"
+    );
+
   } catch (err) {
-    console.error("HF classification error:", err.message);
+
+    console.error(
+      "HF classification error:",
+      err.message
+    );
+
     return "Other";
+
   }
+
 };
 
-module.exports = { hf, classifyJob };
+module.exports = {
+  hf,
+  classifyJob
+};

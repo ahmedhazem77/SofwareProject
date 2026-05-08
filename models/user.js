@@ -31,12 +31,13 @@ const userSchema = new mongoose.Schema({
     default: []
   },
 
-  savedJobs: [
-    {
+  savedJobs: {
+    type: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: "JobPost"
-    }
-  ],
+    }],
+    default: []
+  },
 
   role: {
     type: String,
