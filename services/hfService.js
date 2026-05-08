@@ -21,7 +21,7 @@ const classifyJob = async (description) => {
 
     return result.labels?.[0] || "Other";
   } catch (err) {
-    console.error("HF classification error:", err);
+    console.error("HF classification error:", err.message);
     return "Other";
   }
 };
@@ -40,6 +40,8 @@ const extractSkills = async (text) => {
       model,
       inputs: text
     });
+
+    console.log("HF entities:", entities);
 
     const skills = [];
 
@@ -61,7 +63,7 @@ const extractSkills = async (text) => {
 
     return [...new Set(skills)];
   } catch (err) {
-    console.error("HF skill extraction error:", err);
+    console.error("HF skill extraction error:", err.message);
     throw new Error(err.message || "Failed to extract skills");
   }
 };

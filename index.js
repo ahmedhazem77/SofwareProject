@@ -1,4 +1,8 @@
 require("dotenv").config();
+console.log("HF token exists:", !!process.env.HF_TOKEN);
+console.log("HF token starts with hf_:", process.env.HF_TOKEN?.startsWith("hf_"));
+console.log("HF token length:", process.env.HF_TOKEN?.length);
+console.log("HF token first 6 chars:", process.env.HF_TOKEN?.slice(0, 6));
 require("./dbConnection"); 
 
 
