@@ -1,22 +1,52 @@
 const express = require("express");
+
+const router = express.Router();
+
 const {
   getProfile,
   updateProfile,
   changePassword,
+  extractSkillsFromProfile
 } = require("../controllers/profileController");
-const { protect } = require("../middleware/authMiddleware");
 
-const router = express.Router();
+const {
+  protect
+} = require("../middleware/authMiddleware");
 
-router.get("/", protect, getProfile);
-router.patch("/", protect, updateProfile);
-router.patch("/change-password", protect, changePassword);
+/*
+|--------------------------------------------------------------------------
+| Profile
+|--------------------------------------------------------------------------
+*/
 
-module.exports = router;
-const router = express.Router();
+router.get(
+  "/",
+  protect,
+  getProfile
+);
 
-const { extractSkillsFromProfile } = require("../controllers/profileController");
+router.patch(
+  "/",
+  protect,
+  updateProfile
+);
 
-router.post("/extract-skills", extractSkillsFromProfile);
+router.patch(
+  "/change-password",
+  protect,
+  changePassword
+);
+
+/*
+|--------------------------------------------------------------------------
+| AI Skill Extraction
+|--------------------------------------------------------------------------
+*/
+
+router.post(
+  "/extract-skills",
+  protect,
+  extractSkillsFromProfile
+);
 
 module.exports = router;

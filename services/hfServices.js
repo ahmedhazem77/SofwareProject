@@ -83,7 +83,82 @@ const classifyJob = async (
 
 };
 
+/*
+|--------------------------------------------------------------------------
+| Extract Skills
+|--------------------------------------------------------------------------
+*/
+
+const extractSkills = async (
+  text
+) => {
+
+  try {
+
+    if (!process.env.HF_TOKEN) {
+
+      throw new Error(
+        "HF_TOKEN is missing in .env"
+      );
+
+    }
+
+    const model =
+
+      process.env.HF_SKILL_NER_MODEL ||
+
+      "jjzha/jobbert-base-cased-job-domain-knowledge";
+
+    const entities =
+      await hf.tokenClassification({
+
+        model,
+
+        inputs: text
+
+      });
+
+    const skills = [];
+
+    entities.forEach((entity) => {
+
+      const word =
+        entity.word || "";
+
+      if (!word) return;
+
+      skills.push(
+        word.replace(/^##/, "")
+      );
+
+    });
+
+    return [
+      ...new Set(skills)
+    ];
+
+  } catch (err) {
+
+    console.error(
+      "HF skill extraction error:",
+      err.message
+    );
+
+    throw new Error(
+      err.message ||
+      "Failed to extract skills"
+    );
+
+  }
+
+};
+
 module.exports = {
+
   hf,
-  classifyJob
+
+  classifyJob,
+
+  extractSkills
+
 };
