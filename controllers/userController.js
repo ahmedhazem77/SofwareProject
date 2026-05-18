@@ -1,6 +1,6 @@
-const User = require("../models/User");
-const JobPost = require("../models/JobPost");
-const Application = require("../models/Application");
+const User = require("../models/user");
+const JobPost = require("../models/jobPost");
+const Application = require("../models/application");
 
 exports.getUsers = async (req, res) => {
   const { role, status } = req.query;

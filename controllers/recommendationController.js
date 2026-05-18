@@ -1,4 +1,4 @@
-const { hf } = require("../services/hfRecommendationService");
+const { hf } = require("../services/hfServices");
 const JobPost = require("../models/jobPost");
 const User = require("../models/user");
 
