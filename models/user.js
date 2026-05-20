@@ -50,10 +50,20 @@ const userSchema = new mongoose.Schema({
     default: "pending"
   },
 
+  passwordResetToken: {
+  type: String
+},
+
+passwordResetExpires: {
+  type: Date
+},
+
   createdAt: {
     type: Date,
     default: Date.now
   }
+
+  
 
 });
 
