@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import JobCard from "../components/JobCard";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { getJobs, getRecommendedJobs, getSavedJobs } from "../services/jobsService";
 
 const TRENDING_LIMIT = 6;
@@ -21,24 +21,10 @@ export default function HomePage() {
   const isJobSeeker =
     isAuthenticated && user?.role === "jobSeeker";
 
-  const loadSavedIds = useCallback(async () => {
-    if (!isJobSeeker) {
-      setSavedIds(new Set());
-      return;
-    }
-
-    try {
-      const data = await getSavedJobs();
-      setSavedIds(new Set((data.jobs || []).map((job) => job._id)));
-    } catch {
-      setSavedIds(new Set());
-    }
-  }, [isJobSeeker]);
-
   useEffect(() => {
     let cancelled = false;
 
-    async function loadTrending() {
+    (async () => {
       setTrendingLoading(true);
       setTrendingError("");
 
@@ -54,38 +40,56 @@ export default function HomePage() {
       } catch (err) {
         if (!cancelled) {
           setTrendingJobs([]);
-          setTrendingError(
-            err.response?.data?.message || "Failed to load trending jobs."
-          );
+          setTrendingError(err.message || "Failed to load trending jobs.");
         }
       } finally {
         if (!cancelled) {
           setTrendingLoading(false);
         }
       }
-    }
+    })();
 
-    loadTrending();
     return () => {
       cancelled = true;
     };
   }, []);
 
   useEffect(() => {
-    loadSavedIds();
-  }, [loadSavedIds]);
+    let cancelled = false;
+
+    (async () => {
+      if (!isJobSeeker) {
+        if (!cancelled) {
+          setSavedIds(new Set());
+        }
+        return;
+      }
+
+      try {
+        const data = await getSavedJobs();
+        if (!cancelled) {
+          setSavedIds(new Set((data.jobs || []).map((job) => job._id)));
+        }
+      } catch {
+        if (!cancelled) {
+          setSavedIds(new Set());
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isJobSeeker]);
 
   useEffect(() => {
     if (!isJobSeeker) {
-      setRecommendedJobs([]);
-      setRecommendedError("");
-      setNoSkills(false);
       return;
     }
 
     let cancelled = false;
 
-    async function loadRecommended() {
+    (async () => {
       setRecommendedLoading(true);
       setRecommendedError("");
       setNoSkills(false);
@@ -99,12 +103,11 @@ export default function HomePage() {
       } catch (err) {
         if (cancelled) return;
 
-        const message =
-          err.response?.data?.message || "Failed to load recommendations.";
+        const message = err.message || "Failed to load recommendations.";
 
         if (
-          err.response?.status === 400 &&
-          message.toLowerCase().includes("skills")
+          message.toLowerCase().includes("skills") ||
+          message.toLowerCase().includes("extract")
         ) {
           setNoSkills(true);
           setRecommendedJobs([]);
@@ -117,9 +120,8 @@ export default function HomePage() {
           setRecommendedLoading(false);
         }
       }
-    }
+    })();
 
-    loadRecommended();
     return () => {
       cancelled = true;
     };
@@ -180,7 +182,7 @@ export default function HomePage() {
       </section>
 
       {isJobSeeker && (
-        <section className="home-section">
+        <section id="recommended" className="home-section">
           <h2>Recommended for you</h2>
           {recommendedLoading && (
             <p className="status-message">Loading recommendations…</p>

@@ -1,7 +1,14 @@
-import { useEffect, useState } from "react";
-import { useAuth } from "../context/AuthContext";
+import { useState } from "react";
+import { useAuth } from "../context/useAuth";
 import { toggleSaveJob } from "../services/jobsService";
 
+/**
+ * @param {object} props
+ * @param {string} props.jobId
+ * @param {string} [props.status]
+ * @param {boolean} [props.initialSaved]
+ * @param {(saved: boolean) => void} [props.onToggle]
+ */
 export default function SaveJobButton({
   jobId,
   status = "open",
@@ -12,10 +19,6 @@ export default function SaveJobButton({
   const [saved, setSaved] = useState(initialSaved);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    setSaved(initialSaved);
-  }, [initialSaved]);
 
   if (!isAuthenticated || user?.role !== "jobSeeker") {
     return null;
@@ -40,9 +43,7 @@ export default function SaveJobButton({
       onToggle?.(Boolean(data.saved));
     } catch (err) {
       setSaved(previous);
-      setError(
-        err.response?.data?.message || "Could not update saved status."
-      );
+      setError(err.message || "Could not update saved status.");
     } finally {
       setLoading(false);
     }

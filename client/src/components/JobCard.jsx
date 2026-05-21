@@ -10,10 +10,17 @@ function formatJobType(type) {
     .join("-");
 }
 
+/**
+ * @param {object} props
+ * @param {object} props.job
+ * @param {boolean} [props.isSaved]
+ * @param {number} [props.matchScore]
+ * @param {(jobId: string, saved: boolean) => void} [props.onSaveToggle]
+ */
 export default function JobCard({
   job,
   isSaved = false,
-  matchScore,
+  matchScore = undefined,
   onSaveToggle,
 }) {
   const jobId = job._id;
@@ -28,6 +35,7 @@ export default function JobCard({
           )}
         </div>
         <SaveJobButton
+          key={`${jobId}-${isSaved}`}
           jobId={jobId}
           status={job.status}
           initialSaved={isSaved}

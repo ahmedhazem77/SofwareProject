@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import CategoryBadge from "../components/CategoryBadge";
 import SaveJobButton from "../components/SaveJobButton";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { getJobById, getSavedJobs } from "../services/jobsService";
 
 function formatJobType(type) {
@@ -36,7 +36,7 @@ export default function JobDetailPage() {
       } catch (err) {
         if (!cancelled) {
           setJob(null);
-          setError(err.response?.data?.message || "Failed to load job.");
+          setError(err.message || "Failed to load job.");
         }
       } finally {
         if (!cancelled) {
@@ -138,8 +138,8 @@ export default function JobDetailPage() {
         <section className="job-section">
           <h2>Requirements</h2>
           <ul className="requirements-list">
-            {job.requirements.map((item) => (
-              <li key={item}>{item}</li>
+            {job.requirements.map((item, index) => (
+              <li key={`${item}-${index}`}>{item}</li>
             ))}
           </ul>
         </section>

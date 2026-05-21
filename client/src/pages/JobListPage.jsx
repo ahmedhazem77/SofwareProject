@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import JobCard from "../components/JobCard";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { getJobs, getSavedJobs } from "../services/jobsService";
 
 const JOB_TYPES = ["", "full-time", "part-time", "internship"];
@@ -26,63 +26,82 @@ export default function JobListPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const loadSavedIds = useCallback(async () => {
-    if (!isAuthenticated || user?.role !== "jobSeeker") {
-      setSavedIds(new Set());
-      return;
-    }
+  useEffect(() => {
+    let cancelled = false;
 
-    try {
-      const data = await getSavedJobs();
-      const ids = new Set((data.jobs || []).map((job) => job._id));
-      setSavedIds(ids);
-    } catch {
-      setSavedIds(new Set());
-    }
+    (async () => {
+      if (!isAuthenticated || user?.role !== "jobSeeker") {
+        if (!cancelled) {
+          setSavedIds(new Set());
+        }
+        return;
+      }
+
+      try {
+        const data = await getSavedJobs();
+        if (!cancelled) {
+          setSavedIds(new Set((data.jobs || []).map((job) => job._id)));
+        }
+      } catch {
+        if (!cancelled) {
+          setSavedIds(new Set());
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [isAuthenticated, user?.role]);
 
-  const loadJobs = useCallback(async () => {
-    setLoading(true);
-    setError("");
+  useEffect(() => {
+    let cancelled = false;
 
-    try {
-      const params = {
-        page,
-        limit: PAGE_SIZE,
-      };
+    (async () => {
+      setLoading(true);
+      setError("");
 
-      if (appliedFilters.keyword.trim()) {
-        params.keyword = appliedFilters.keyword.trim();
-      }
-      if (appliedFilters.location.trim()) {
-        params.location = appliedFilters.location.trim();
-      }
-      if (appliedFilters.type) {
-        params.type = appliedFilters.type;
-      }
-      if (appliedFilters.status) {
-        params.status = appliedFilters.status;
-      }
+      try {
+        const params = {
+          page,
+          limit: PAGE_SIZE,
+        };
 
-      const data = await getJobs(params);
-      setJobs(data.jobs || []);
-      setTotal(data.total || 0);
-    } catch (err) {
-      setJobs([]);
-      setTotal(0);
-      setError(err.response?.data?.message || "Failed to load jobs.");
-    } finally {
-      setLoading(false);
-    }
+        if (appliedFilters.keyword.trim()) {
+          params.keyword = appliedFilters.keyword.trim();
+        }
+        if (appliedFilters.location.trim()) {
+          params.location = appliedFilters.location.trim();
+        }
+        if (appliedFilters.type) {
+          params.type = appliedFilters.type;
+        }
+        if (appliedFilters.status) {
+          params.status = appliedFilters.status;
+        }
+
+        const data = await getJobs(params);
+        if (!cancelled) {
+          setJobs(data.jobs || []);
+          setTotal(data.total || 0);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setJobs([]);
+          setTotal(0);
+          setError(err.message || "Failed to load jobs.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [appliedFilters, page]);
-
-  useEffect(() => {
-    loadSavedIds();
-  }, [loadSavedIds]);
-
-  useEffect(() => {
-    loadJobs();
-  }, [loadJobs]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 

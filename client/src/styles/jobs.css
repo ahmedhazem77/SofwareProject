@@ -1,21 +1,6 @@
-.app-nav {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
-  background: #fff;
-}
-
-.app-nav .brand {
-  font-weight: 700;
-  margin-right: auto;
-}
-
-.app-main {
+.page {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1.5rem;
 }
 
 .page-header {

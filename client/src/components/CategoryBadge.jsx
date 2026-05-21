@@ -1,5 +1,8 @@
 import { normalizeCategory, getCategoryColor } from "../utils/categoryColors";
 
+/**
+ * @param {{ category?: string }} props
+ */
 export default function CategoryBadge({ category }) {
   const label = normalizeCategory(category);
 
