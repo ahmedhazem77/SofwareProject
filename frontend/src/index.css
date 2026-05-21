@@ -1,0 +1,87 @@
+:root {
+  /* LinkedIn-inspired palette */
+  --brand: #0a66c2;
+  --brand-hover: #004182;
+  --brand-light: #e8f3ff;
+  --brand-muted: rgba(10, 102, 194, 0.12);
+
+  --text: rgba(0, 0, 0, 0.6);
+  --text-h: rgba(0, 0, 0, 0.9);
+  --bg: #f3f2ef;
+  --surface: #ffffff;
+  --border: #d0d7de;
+  --code-bg: #eef3f8;
+  --accent: var(--brand);
+  --accent-bg: var(--brand-muted);
+  --accent-border: rgba(10, 102, 194, 0.4);
+  --shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  max-width: 1128px;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-hover);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
