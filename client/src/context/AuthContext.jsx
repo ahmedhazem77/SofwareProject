@@ -1,28 +1,43 @@
-import { createContext, useContext, useMemo, useState } from "react";
-import {
-  getStoredToken,
-  getStoredUser,
-  setStoredAuth,
-  clearStoredAuth,
-} from "../utils/token";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { setOnUnauthorized } from "../services/api";
+import { AuthContext } from "./auth-context";
 
-const AuthContext = createContext(null);
+function readStoredUser() {
+  const stored = localStorage.getItem("user");
+  if (!stored) {
+    return null;
+  }
+  try {
+    return JSON.parse(stored);
+  } catch {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    return null;
+  }
+}
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => getStoredToken());
-  const [user, setUser] = useState(() => getStoredUser());
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
+  const [user, setUser] = useState(readStoredUser);
 
-  const login = (newToken, newUser) => {
-    setStoredAuth(newToken, newUser);
-    setToken(newToken);
-    setUser(newUser);
-  };
-
-  const logout = () => {
-    clearStoredAuth();
+  const logout = useCallback(() => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
     setToken(null);
     setUser(null);
-  };
+  }, []);
+
+  const login = useCallback((newToken, newUser) => {
+    localStorage.setItem("token", newToken);
+    localStorage.setItem("user", JSON.stringify(newUser));
+    setToken(newToken);
+    setUser(newUser);
+  }, []);
+
+  useEffect(() => {
+    setOnUnauthorized(logout);
+    return () => setOnUnauthorized(null);
+  }, [logout]);
 
   const value = useMemo(
     () => ({
@@ -32,18 +47,10 @@ export function AuthProvider({ children }) {
       logout,
       isAuthenticated: Boolean(token),
     }),
-    [user, token]
+    [user, token, login, logout]
   );
 
   return (
     <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
-  return context;
 }
