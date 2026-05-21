@@ -1,32 +1,36 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import PrivateRoute from "./components/PrivateRoute";
+import RoleRoute from "./components/RoleRoute";
 import HomePage from "./pages/HomePage";
 import JobListPage from "./pages/JobListPage";
 import JobDetailPage from "./pages/JobDetailPage";
 import SavedJobsPage from "./pages/SavedJobsPage";
+import AuthStubPage from "./pages/AuthStubPage";
+import "./styles/auth-layout.css";
 import "./styles/jobs.css";
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
-      <nav className="app-nav">
-        <Link to="/" className="brand">
-          GIU Nexus
-        </Link>
-        <Link to="/">Home</Link>
-        <Link to="/jobs">Jobs</Link>
-        <Link to="/jobs/saved">Saved</Link>
-      </nav>
-
-      <main className="app-main">
+      <Navbar />
+      <main className="main-content">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<AuthStubPage title="Login" />} />
+          <Route
+            path="/register"
+            element={<AuthStubPage title="Register" />}
+          />
           <Route path="/jobs" element={<JobListPage />} />
-          <Route path="/jobs/saved" element={<SavedJobsPage />} />
+          <Route element={<PrivateRoute />}>
+            <Route element={<RoleRoute allowedRoles={["jobSeeker"]} />}>
+              <Route path="/jobs/saved" element={<SavedJobsPage />} />
+            </Route>
+          </Route>
           <Route path="/jobs/:id" element={<JobDetailPage />} />
         </Routes>
       </main>
     </BrowserRouter>
   );
 }
-
-export default App;

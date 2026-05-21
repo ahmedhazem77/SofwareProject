@@ -1,54 +1,41 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import JobCard from "../components/JobCard";
-import { useAuth } from "../context/AuthContext";
 import { getSavedJobs } from "../services/jobsService";
 
 export default function SavedJobsPage() {
-  const { user, isAuthenticated } = useAuth();
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const loadSavedJobs = useCallback(async () => {
-    setLoading(true);
-    setError("");
-
-    try {
-      const data = await getSavedJobs();
-      setJobs(data.jobs || []);
-    } catch (err) {
-      setJobs([]);
-      setError(err.response?.data?.message || "Failed to load saved jobs.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    if (isAuthenticated && user?.role === "jobSeeker") {
-      loadSavedJobs();
-    } else {
-      setLoading(false);
-    }
-  }, [isAuthenticated, user?.role, loadSavedJobs]);
+    let cancelled = false;
 
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
+    (async () => {
+      setLoading(true);
+      setError("");
 
-  if (user?.role !== "jobSeeker") {
-    return (
-      <div className="page saved-jobs-page">
-        <p className="status-message error">
-          Only job seekers can view saved jobs.
-        </p>
-        <Link to="/jobs" className="text-link">
-          Browse jobs
-        </Link>
-      </div>
-    );
-  }
+      try {
+        const data = await getSavedJobs();
+        if (!cancelled) {
+          setJobs(data.jobs || []);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setJobs([]);
+          setError(err.message || "Failed to load saved jobs.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleRemoved = (jobId) => {
     setJobs((prev) => prev.filter((job) => job._id !== jobId));
