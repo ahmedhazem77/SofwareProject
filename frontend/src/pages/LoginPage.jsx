@@ -22,7 +22,13 @@ export default function LoginPage() {
     try {
       const { data } = await api.post('/auth/login', form)
       login(data.token, data.user)
-      navigate('/')
+
+      const roleRedirects = {
+        admin: '/admin/dashboard',
+        recruiter: '/recruiter/dashboard',
+        jobSeeker: '/',
+      }
+      navigate(roleRedirects[data.user?.role] || '/')
     } catch (err) {
       setError(err.message)
     } finally {

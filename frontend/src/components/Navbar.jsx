@@ -19,9 +19,26 @@ export default function Navbar() {
         {isAuthenticated ? (
           <>
             <span className="navbar-user">Hi, {user?.name}</span>
+
             {user?.role === 'jobSeeker' && (
               <Link to="/jobs/recommended">Recommended</Link>
             )}
+
+            {user?.role === 'recruiter' && (
+              <Link to="/recruiter/dashboard">Dashboard</Link>
+            )}
+
+            {user?.role === 'admin' && (
+              <>
+                <Link to="/admin/dashboard">Admin</Link>
+                <Link to="/admin/recruiters">Recruiters</Link>
+                <Link to="/admin/jobs">Jobs</Link>
+                <Link to="/admin/users">Users</Link>
+              </>
+            )}
+
+            <Link to="/profile/change-password">Password</Link>
+
             <button type="button" className="btn-link" onClick={handleLogout}>
               Logout
             </button>
