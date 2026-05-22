@@ -72,7 +72,7 @@ export default function RecommendedJobsPage() {
       {!error && jobs.length > 0 && (
         <div className="job-grid">
           {jobs.map((job) => (
-            <JobCard key={job._id} job={job} score={job.score} />
+            <JobCard key={job._id} job={job} matchScore={job.score} />
           ))}
         </div>
       )}

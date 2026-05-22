@@ -1,0 +1,118 @@
+.my-applications-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.my-applications-page h1 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--text-h);
+}
+
+.application-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  background: var(--surface);
+}
+
+.application-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.application-card-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.application-card-title a {
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.application-card-title a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.application-card-company {
+  margin: 0 0 0.25rem;
+  color: var(--text);
+}
+
+.application-card-meta {
+  margin: 0 0 0.25rem;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.application-card-date {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.applicants-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.applicants-page-header {
+  margin-bottom: 1.5rem;
+}
+
+.applicants-page-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  color: var(--text-h);
+}
+
+.applicants-page-lead {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.applicant-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.applicant-skills .skill-chip {
+  font-size: 0.75rem;
+}
+
+.applicant-cover {
+  font-size: 0.875rem;
+  color: var(--text-h);
+  max-width: 200px;
+}
+
+.applicant-cover-muted {
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.applicant-status-select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.875rem;
+  background: var(--surface);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.applicant-status-select:focus {
+  outline: none;
+  border-color: var(--brand);
+}
