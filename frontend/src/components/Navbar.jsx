@@ -39,6 +39,9 @@ export default function Navbar() {
 
             <Link to="/profile/change-password">Password</Link>
 
+            {user?.role === 'jobSeeker' && (
+              <Link to="/jobs/recommended">Recommended</Link>
+            )}
             <button type="button" className="btn-link" onClick={handleLogout}>
               Logout
             </button>
