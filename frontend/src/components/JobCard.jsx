@@ -1,32 +1,51 @@
 import { Link } from 'react-router-dom'
-import { getCategoryColor } from '../utils/categoryColors'
+import CategoryBadge from './CategoryBadge'
+import SaveJobButton from './SaveJobButton'
 
-export default function JobCard({ job, score }) {
-  const categoryColor = getCategoryColor(job.category)
+function formatJobType(type) {
+  if (!type) return ''
+  return type
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('-')
+}
+
+export default function JobCard({
+  job,
+  isSaved = false,
+  matchScore,
+  onSaveToggle,
+}) {
+  const jobId = job._id
 
   return (
     <article className="job-card">
       <div className="job-card-header">
-        <h3>{job.title}</h3>
-        {job.category && (
-          <span
-            className="category-badge"
-            style={{ backgroundColor: categoryColor }}
-          >
-            {job.category}
-          </span>
-        )}
+        <div>
+          <CategoryBadge category={job.category} />
+          {typeof matchScore === 'number' && (
+            <span className="match-score">Match: {matchScore}</span>
+          )}
+        </div>
+        <SaveJobButton
+          key={`${jobId}-${isSaved}`}
+          jobId={jobId}
+          status={job.status}
+          initialSaved={isSaved}
+          onToggle={(saved) => onSaveToggle?.(jobId, saved)}
+        />
       </div>
-      <p className="job-company">{job.company}</p>
-      <p className="job-meta">
-        {job.type}
-        {job.location ? ` · ${job.location}` : ''}
-      </p>
-      {score != null && (
-        <p className="job-score">Match score: {score}</p>
-      )}
-      <Link to={`/jobs/${job._id}`} className="job-card-link">
-        View details
+
+      <Link to={`/jobs/${jobId}`} className="job-card-link">
+        <h3>{job.title}</h3>
+        <p className="job-company">{job.company}</p>
+        <p className="job-meta">
+          <span>{formatJobType(job.type)}</span>
+          {job.location && <span> · {job.location}</span>}
+        </p>
+        {job.salary != null && (
+          <p className="job-salary">${job.salary.toLocaleString()}</p>
+        )}
       </Link>
     </article>
   )

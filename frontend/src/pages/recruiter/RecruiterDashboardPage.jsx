@@ -88,12 +88,20 @@ export default function RecruiterDashboardPage() {
       key: 'actions',
       label: 'Actions',
       render: (row) => (
-        <Link
-          to={`/recruiter/applicants/${row._id}`}
-          className="table-link"
-        >
-          View applicants
-        </Link>
+        <div className="table-actions">
+          <Link
+            to={`/recruiter/jobs/${row._id}/edit`}
+            className="table-link"
+          >
+            Edit
+          </Link>
+          <Link
+            to={`/recruiter/applicants/${row._id}`}
+            className="table-link"
+          >
+            Applicants
+          </Link>
+        </div>
       ),
     },
   ]

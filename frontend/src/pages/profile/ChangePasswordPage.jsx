@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { changePassword } from '../../services/profileService'
+import { changePassword } from '../../services/profileServices'
 
 export default function ChangePasswordPage() {
   const [form, setForm] = useState({

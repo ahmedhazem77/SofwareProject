@@ -131,7 +131,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 1.5rem;
-  height: 52px;
+  min-height: 52px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -145,32 +145,135 @@
   color: var(--brand);
   text-decoration: none;
   letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
 .navbar-brand:hover {
   color: var(--brand-hover);
 }
 
-.navbar-links {
+.navbar-end {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
+  min-width: 0;
 }
 
-.navbar-links a {
+.navbar-primary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-primary a,
+.navbar-menu-trigger {
   color: var(--text);
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.navbar-links a:hover {
+.navbar-primary a:hover,
+.navbar-menu-trigger:hover {
   color: var(--brand);
 }
 
-.navbar-user {
+.navbar-cta {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff !important;
+}
+
+.navbar-cta:hover {
+  background: var(--brand-hover);
+  color: #fff !important;
+}
+
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-menu {
+  position: relative;
+}
+
+.navbar-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  font: inherit;
+}
+
+.navbar-menu.is-open .navbar-menu-trigger {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.navbar-menu-chevron {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.navbar-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  min-width: 11.5rem;
+  padding: 0.35rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+}
+
+.navbar-menu-link {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 1rem;
+  text-align: left;
+  color: var(--text-h);
+  text-decoration: none;
   font-size: 0.875rem;
-  color: var(--text);
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.navbar-menu-link:hover {
+  background: var(--bg);
+  color: var(--brand);
+}
+
+.navbar-menu-divider {
+  height: 1px;
+  margin: 0.25rem 0;
+  background: var(--border);
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .navbar-end {
+    gap: 0.5rem;
+  }
+
+  .navbar-primary {
+    gap: 0.65rem;
+  }
 }
 
 .btn-link {
@@ -633,9 +736,7 @@
 
 }
 
-/* =========================================================
-   ADMIN / DASHBOARD / PROFILE (Member 6)
-
+/* Admin / dashboard / tables */
 .page-wide {
   max-width: 1100px;
 }

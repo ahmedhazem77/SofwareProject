@@ -65,8 +65,9 @@ const classifyJob = async (
       result
     );
 
+    // FIXED
     return (
-      result[0]?.label ||
+      result.labels?.[0] ||
       "Other"
     );
 
@@ -118,7 +119,14 @@ const extractSkills = async (
 
       });
 
+    console.log(
+      "HF Skill Entities:",
+      entities
+    );
+
     const skills = [];
+
+    let currentSkill = "";
 
     entities.forEach((entity) => {
 
@@ -127,14 +135,52 @@ const extractSkills = async (
 
       if (!word) return;
 
-      skills.push(
-        word.replace(/^##/, "")
-      );
+      // CONTINUATION TOKEN
+      if (word.startsWith("##")) {
+
+        currentSkill +=
+          word.replace("##", "");
+
+      }
+
+      // NEW TOKEN
+      else {
+
+        // SAVE PREVIOUS
+        if (currentSkill) {
+
+          skills.push(
+            currentSkill
+          );
+
+        }
+
+        currentSkill = word;
+
+      }
 
     });
 
+    // SAVE LAST TOKEN
+    if (currentSkill) {
+
+      skills.push(currentSkill);
+
+    }
+
+    // CLEANUP
+    const cleanedSkills =
+      skills
+        .map((skill) =>
+          skill.trim()
+        )
+        .filter(
+          (skill) =>
+            skill.length > 2
+        );
+
     return [
-      ...new Set(skills)
+      ...new Set(cleanedSkills)
     ];
 
   } catch (err) {

@@ -7,7 +7,7 @@ export async function fetchAdminStats() {
 
 export async function fetchUsers(params = {}) {
   const { data } = await api.get('/users', { params })
-  return data
+  return { users: data.users, total: data.total }
 }
 
 export async function updateUserStatus(userId, status) {
@@ -21,7 +21,7 @@ export async function deleteUser(userId) {
 
 export async function fetchJobs(params = {}) {
   const { data } = await api.get('/jobs', { params })
-  return data
+  return { jobs: data.jobs, total: data.total }
 }
 
 export async function deleteJob(jobId) {
