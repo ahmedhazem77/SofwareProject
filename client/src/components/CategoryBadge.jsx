@@ -1,3 +1,19 @@
+import { normalizeCategory, getCategoryColor } from "../utils/categoryColors";
+
+/**
+ * @param {{ category?: string }} props
+ */
+export default function CategoryBadge({ category }) {
+  const label = normalizeCategory(category);
+
+  return (
+    <span
+      className="category-badge"
+      style={{ backgroundColor: getCategoryColor(category) }}
+    >
+      {label}
+    </span>
+  );
 export const CATEGORY_COLORS = {
   Frontend: { bg: '#dcfce7', color: '#166534' },
   Backend: { bg: '#dbeafe', color: '#1e40af' },
