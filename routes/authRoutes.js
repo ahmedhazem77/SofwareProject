@@ -1,19 +1,16 @@
 const express = require("express");
+
 const router = express.Router();
 
 const { register, login } = require("../controllers/authController");
 
-const { protect } = require("../middleware/authMiddleware");
+      message: "Access granted",
 
-router.post("/register", register);
+      user: req.user
 
-router.post("/login", login);
+    });
 
-router.get("/profile", protect, (req, res) => {
-  res.json({
-    message: "Access granted",
-    user: req.user
-  });
-});
+  }
+);
 
 module.exports = router;
