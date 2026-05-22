@@ -6,6 +6,8 @@
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
+    "db:users": "node scripts/list-users.js",
+    "seed:admin": "node scripts/seed-admin.js"
     "seed:jobs": "node scripts/seedJobs.js"
   },
   "keywords": [],
