@@ -1,52 +1,118 @@
-import { useState } from "react";
-import SkillChip from "../components/SkillChip";
-import { extractSkillsFromProfile } from "../services/profileService";
-import "../styles/profile.css";
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import SkillChip from '../components/SkillChip'
+import Spinner from '../components/Spinner'
+import {
+  extractSkillsFromProfile,
+  getProfile,
+  updateProfile,
+} from '../services/profileServices'
+import '../styles/profile.css'
 
-const ProfileEdit = () => {
-  const [bio, setBio] = useState("");
-  const [skills, setSkills] = useState([]);
-  const [error, setError] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
-  const [loadingSkills, setLoadingSkills] = useState(false);
+export default function ProfileEdit() {
+  const navigate = useNavigate()
+  const [name, setName] = useState('')
+  const [bio, setBio] = useState('')
+  const [skills, setSkills] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
+  const [loadingSkills, setLoadingSkills] = useState(false)
 
-  const handleExtractSkills = async () => {
-    setError("");
-    setSuccessMessage("");
+  useEffect(() => {
+    let cancelled = false
+
+    async function load() {
+      try {
+        const user = await getProfile()
+        if (!cancelled) {
+          setName(user.name || '')
+          setBio(user.bio || '')
+          setSkills(user.skills || [])
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message)
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false)
+        }
+      }
+    }
+
+    load()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  async function handleSave(e) {
+    e.preventDefault()
+    setError('')
+    setSuccessMessage('')
+    setSaving(true)
+
+    try {
+      const user = await updateProfile({ name, bio })
+      setSkills(user.skills || skills)
+      setSuccessMessage('Profile saved.')
+      setTimeout(() => navigate('/profile'), 800)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleExtractSkills() {
+    setError('')
+    setSuccessMessage('')
 
     if (!bio.trim()) {
-      setError("Please write your bio before extracting skills.");
-      return;
+      setError('Please write your bio before extracting skills.')
+      return
     }
 
     try {
-      setLoadingSkills(true);
-
-      const extractedSkills = await extractSkillsFromProfile(bio);
-
-      setSkills(extractedSkills);
+      setLoadingSkills(true)
+      await updateProfile({ name, bio })
+      const extractedSkills = await extractSkillsFromProfile(bio)
+      setSkills(extractedSkills)
 
       if (extractedSkills.length === 0) {
-        setSuccessMessage("No skills were detected. Try adding more technical details.");
+        setSuccessMessage(
+          'No skills were detected. Try adding more technical details.',
+        )
       } else {
-        setSuccessMessage("Skills extracted successfully.");
+        setSuccessMessage('Skills extracted successfully.')
       }
     } catch (err) {
-      setError(err.message || "Failed to extract skills.");
+      setError(err.message || 'Failed to extract skills.')
     } finally {
-      setLoadingSkills(false);
+      setLoadingSkills(false)
     }
-  };
+  }
 
-  const handleRemoveSkill = (skillToRemove) => {
+  function handleRemoveSkill(skillToRemove) {
     setSkills((previousSkills) =>
-      previousSkills.filter((skill) => skill !== skillToRemove)
-    );
-  };
+      previousSkills.filter((skill) => skill !== skillToRemove),
+    )
+  }
+
+  if (loading) {
+    return (
+      <div className="profile-page">
+        <Spinner />
+      </div>
+    )
+  }
 
   return (
     <div className="profile-page">
-      <div className="profile-shell">
+      <form className="profile-shell" onSubmit={handleSave}>
         <div className="profile-header">
           <div>
             <p className="page-eyebrow">Profile Management</p>
@@ -56,7 +122,11 @@ const ProfileEdit = () => {
             </p>
           </div>
 
-          <button type="button" className="secondary-btn">
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => navigate('/profile')}
+          >
             Cancel
           </button>
         </div>
@@ -65,28 +135,39 @@ const ProfileEdit = () => {
           <section className="profile-card main-card">
             <div className="section-title">
               <h2>Basic Information</h2>
-              <p>Write a short bio describing your experience and technologies.</p>
+              <p>Name and bio are saved to your account.</p>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="name">Name</label>
+              <input
+                id="name"
+                type="text"
+                className="profile-input"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
             </div>
 
             <div className="form-group">
               <label htmlFor="bio">Bio</label>
-
               <textarea
                 id="bio"
-                className={`profile-textarea ${error ? "input-error" : ""}`}
+                className={`profile-textarea ${error ? 'input-error' : ''}`}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                placeholder="Example: I am a frontend developer with experience in React, JavaScript, Node.js, MongoDB and Machine Learning."
+                placeholder="Example: Frontend developer with React, JavaScript, Node.js..."
                 rows={7}
               />
-
               <div className="bio-footer">
                 <span>{bio.length} characters</span>
                 <span>AI reads this text to detect skills.</span>
               </div>
-
               {error && <p className="error-text">{error}</p>}
-              {successMessage && <p className="success-text">{successMessage}</p>}
+              {successMessage && (
+                <p className="success-text">{successMessage}</p>
+              )}
             </div>
 
             <div className="actions-row">
@@ -96,7 +177,14 @@ const ProfileEdit = () => {
                 onClick={handleExtractSkills}
                 disabled={loadingSkills}
               >
-                {loadingSkills ? "Extracting Skills..." : "Extract Skills"}
+                {loadingSkills ? 'Extracting Skills...' : 'Extract Skills'}
+              </button>
+              <button
+                type="submit"
+                className="primary-btn"
+                disabled={saving}
+              >
+                {saving ? 'Saving...' : 'Save profile'}
               </button>
             </div>
           </section>
@@ -128,9 +216,7 @@ const ProfileEdit = () => {
             </div>
           </aside>
         </div>
-      </div>
+      </form>
     </div>
-  );
-};
-
-export default ProfileEdit;
+  )
+}

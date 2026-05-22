@@ -1,10 +1,9 @@
-import "../styles/profile.css";
+import '../styles/profile.css'
 
-const SkillChip = ({ skill, onRemove }) => {
+export default function SkillChip({ skill, onRemove }) {
   return (
     <span className="skill-chip">
       <span>{skill}</span>
-
       {onRemove && (
         <button
           type="button"
@@ -16,7 +15,5 @@ const SkillChip = ({ skill, onRemove }) => {
         </button>
       )}
     </span>
-  );
-};
-
-export default SkillChip;
+  )
+}
