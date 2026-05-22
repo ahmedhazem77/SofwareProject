@@ -1,5 +1,24 @@
 require("dotenv").config();
 
+const dns = require("dns");
+dns.setServers(["8.8.8.8"]);
+
+console.log("Starting server...");
+console.log("MONGO_URI:", process.env.MONGO_URI);
+console.log("Connecting Mongo...");
+
+const requiredEnv = ["MONGO_URI", "JWT_SECRET"];
+
+for (const key of requiredEnv) {
+  if (!process.env[key]) {
+    console.error(`Missing required environment variable: ${key}`);
+    console.error(
+      "Create a .env file in the project root (see .env.example)."
+    );
+    process.exit(1);
+  }
+}
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");

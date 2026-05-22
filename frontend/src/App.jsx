@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 import PrivateRoute from './components/PrivateRoute'
 import RoleRoute from './components/RoleRoute'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
@@ -74,6 +75,26 @@ export default function App() {
               <Route
                 path="/recruiter/applicants/:jobId"
                 element={<ApplicantsPage />}
+              />
+            </Route>
+
+            <Route element={<RoleRoute allowedRoles={['admin']} />}>
+              <Route
+                path="/admin/dashboard"
+                element={<AdminDashboardPage />}
+              />
+              <Route
+                path="/admin/recruiters"
+                element={<AdminRecruitersPage />}
+              />
+              <Route path="/admin/jobs" element={<AdminJobsPage />} />
+              <Route path="/admin/users" element={<AdminUsersPage />} />
+            </Route>
+
+            <Route element={<RoleRoute allowedRoles={['recruiter']} />}>
+              <Route
+                path="/recruiter/dashboard"
+                element={<RecruiterDashboardPage />}
               />
             </Route>
 

@@ -5,7 +5,10 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "db:users": "node scripts/list-users.js",
+    "seed:admin": "node scripts/seed-admin.js"
+    "seed:jobs": "node scripts/seedJobs.js"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +22,7 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.6.1",
+    "react-router-dom": "^7.15.1"
     "nodemailer": "^8.0.7"
   }
 }

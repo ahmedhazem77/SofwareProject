@@ -21,7 +21,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const url = error.config?.url || ''
+    const isWrongCurrentPassword =
+      error.response?.status === 401 &&
+      url.includes('/profile/change-password')
+
+    if (error.response?.status === 401 && !isWrongCurrentPassword) {
       if (onUnauthorized) {
         onUnauthorized()
       } else {
